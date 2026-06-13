@@ -1,0 +1,479 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* DARK THEME (default) */
+:root {
+  --bg: 10 10 11;
+  --bg-2: 17 17 20;
+  --bg-3: 24 24 29;
+  --border: 31 31 37;
+  --border-hover: 42 42 50;
+  --text: 237 237 237;
+  --text-dim: 138 138 147;
+  --text-mute: 90 90 99;
+  --accent: 0 255 170;
+  --accent-2: 122 162 255;
+  --accent-3: 255 126 185;
+  --warn: 255 184 107;
+  --shadow: 0 0 0;
+}
+
+/* LIGHT THEME */
+[data-theme="light"] {
+  --bg: 250 250 248;
+  --bg-2: 255 255 255;
+  --bg-3: 244 244 240;
+  --border: 228 228 224;
+  --border-hover: 200 200 195;
+  --text: 18 18 20;
+  --text-dim: 90 90 96;
+  --text-mute: 140 140 145;
+  --accent: 0 160 95;
+  --accent-2: 80 110 200;
+  --accent-3: 200 80 140;
+  --warn: 190 130 50;
+  --shadow: 0 0 0;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+    overflow-x: hidden;
+    font-feature-settings: 'cv11', 'ss01';
+    transition: background-color .4s ease, color .4s ease;
+  }
+
+  ::selection {
+    background: rgb(var(--accent));
+    color: rgb(var(--bg));
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply max-w-[1100px] mx-auto px-5 md:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 px-6 py-3.5 rounded-lg font-mono text-sm font-medium transition-all duration-300 cursor-pointer border;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.15) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform .6s;
+  }
+
+  .btn:hover::before {
+    transform: translateX(100%);
+  }
+
+  .btn-primary {
+    @apply bg-accent text-bg border-transparent;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgb(var(--accent) / 0.3);
+  }
+
+  .btn-ghost {
+    @apply border-border text-text;
+  }
+
+  .btn-ghost:hover {
+    @apply border-accent text-accent;
+    transform: translateY(-2px);
+  }
+
+  .skill-tag {
+    @apply bg-bg-3 border border-border px-3 py-1.5 rounded-md text-sm font-mono text-text-dim transition-all duration-200;
+  }
+
+  .skill-tag:hover {
+    @apply text-accent border-accent;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgb(var(--accent) / 0.15);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 30px rgb(var(--accent) / 0.4);
+  }
+}
+
+/* ─────────────── BACKGROUND BASE ─────────────── */
+.bg-fx {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+
+
+/* ─────────────── ORBS (nebula-style) ─────────────── */
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  will-change: transform;
+}
+
+.bg-orb-1 {
+  top: -10%;
+  right: 5%;
+  width: 500px;
+  height: 500px;
+  background: rgb(var(--accent));
+  animation: float 14s ease-in-out infinite;
+}
+
+.bg-orb-2 {
+  bottom: 10%;
+  left: -5%;
+  width: 400px;
+  height: 400px;
+  background: rgb(var(--accent-2));
+  animation: float 18s ease-in-out infinite reverse;
+}
+
+.bg-orb-3 {
+  top: 50%;
+  left: 50%;
+  width: 350px;
+  height: 350px;
+  background: rgb(var(--accent-3));
+  animation: float 22s ease-in-out infinite;
+  opacity: 0.2;
+}
+
+[data-theme="light"] .bg-orb {
+  opacity: 0.18;
+}
+
+[data-theme="light"] .bg-orb-3 {
+  opacity: 0.12;
+}
+
+/* ─────────────── STARS ─────────────── */
+.stars-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200vh;
+  pointer-events: none;
+}
+
+[data-theme="light"] .stars-layer {
+  opacity: 0.15;
+}
+
+.stars-1 {
+  background-image:
+    radial-gradient(1px 1px at 25px 5px, white, transparent),
+    radial-gradient(1px 1px at 50px 25px, white, transparent),
+    radial-gradient(1px 1px at 125px 20px, white, transparent),
+    radial-gradient(1.5px 1.5px at 200px 100px, white, transparent),
+    radial-gradient(1px 1px at 320px 180px, white, transparent),
+    radial-gradient(1px 1px at 400px 50px, white, transparent),
+    radial-gradient(2px 2px at 500px 250px, rgb(180, 220, 255), transparent),
+    radial-gradient(1px 1px at 600px 120px, white, transparent),
+    radial-gradient(1.5px 1.5px at 700px 300px, white, transparent),
+    radial-gradient(1px 1px at 800px 80px, white, transparent),
+    radial-gradient(1px 1px at 900px 200px, white, transparent),
+    radial-gradient(1.5px 1.5px at 1100px 350px, rgb(255, 230, 200), transparent),
+    radial-gradient(1px 1px at 1200px 150px, white, transparent),
+    radial-gradient(1px 1px at 1350px 280px, white, transparent),
+    radial-gradient(2px 2px at 1500px 420px, white, transparent),
+    radial-gradient(1px 1px at 100px 500px, white, transparent),
+    radial-gradient(1px 1px at 250px 650px, white, transparent),
+    radial-gradient(1.5px 1.5px at 450px 700px, rgb(200, 220, 255), transparent),
+    radial-gradient(1px 1px at 650px 580px, white, transparent),
+    radial-gradient(1px 1px at 850px 750px, white, transparent);
+  background-repeat: repeat;
+  background-size: 1600px 900px;
+  animation: drift 200s linear infinite, twinkle 4s ease-in-out infinite;
+}
+
+.stars-2 {
+  background-image:
+    radial-gradient(1px 1px at 80px 60px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 180px 140px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 280px 220px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(2px 2px at 380px 80px, rgba(180, 220, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 480px 300px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 580px 160px, rgba(255, 200, 180, 0.7), transparent),
+    radial-gradient(1px 1px at 680px 380px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 780px 240px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 880px 420px, rgba(200, 220, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 980px 180px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 1080px 460px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(2px 2px at 1180px 340px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 1280px 500px, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1.5px 1.5px at 1380px 280px, rgba(255, 230, 200, 0.7), transparent);
+  background-repeat: repeat;
+  background-size: 1500px 600px;
+  animation: drift 150s linear infinite reverse, twinkle 6s ease-in-out infinite 1s;
+}
+
+.stars-3 {
+  background-image:
+    radial-gradient(2px 2px at 150px 80px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(2.5px 2.5px at 350px 200px, rgba(200, 220, 255, 0.8), transparent),
+    radial-gradient(2px 2px at 550px 150px, rgba(255, 230, 200, 0.8), transparent),
+    radial-gradient(3px 3px at 750px 350px, rgba(255, 255, 255, 1), transparent),
+    radial-gradient(2px 2px at 950px 100px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(2.5px 2.5px at 1150px 280px, rgba(180, 255, 220, 0.7), transparent),
+    radial-gradient(2px 2px at 1350px 420px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(3px 3px at 250px 500px, rgba(255, 255, 255, 1), transparent),
+    radial-gradient(2px 2px at 600px 600px, rgba(220, 200, 255, 0.7), transparent);
+  background-repeat: repeat;
+  background-size: 1400px 700px;
+  animation: drift 100s linear infinite, twinkle 8s ease-in-out infinite 2s;
+}
+
+/* ─────────────── NEBULA CLOUDS ─────────────── */
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.nebula-1 {
+  top: 5%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgb(var(--accent) / 0.4), transparent 70%);
+  animation: nebulaFloat 25s ease-in-out infinite;
+}
+
+.nebula-2 {
+  bottom: 15%;
+  left: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgb(130 70 255 / 0.35), transparent 70%);
+  animation: nebulaFloat 30s ease-in-out infinite reverse;
+}
+
+.nebula-3 {
+  top: 45%;
+  left: 40%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgb(255 100 180 / 0.25), transparent 70%);
+  animation: nebulaFloat 35s ease-in-out infinite;
+}
+
+[data-theme="light"] .nebula {
+  opacity: 0.4;
+  filter: blur(140px);
+}
+
+[data-theme="light"] .nebula-1 {
+  background: radial-gradient(circle, rgba(0, 160, 95, 0.3), transparent 70%);
+}
+
+[data-theme="light"] .nebula-2 {
+  background: radial-gradient(circle, rgba(130, 170, 255, 0.3), transparent 70%);
+}
+
+[data-theme="light"] .nebula-3 {
+  background: radial-gradient(circle, rgba(255, 180, 220, 0.2), transparent 70%);
+}
+
+
+
+/* ─────────────── SIDE RAILS ─────────────── */
+.rail {
+  position: fixed;
+  bottom: 0;
+  width: 40px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rail::after {
+  content: '';
+  width: 1px;
+  height: 90px;
+  background: rgb(var(--text-mute));
+  margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+  .rail {
+    display: none;
+  }
+}
+
+/* ─────────────── SCROLL PROGRESS ─────────────── */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, rgb(var(--accent)), rgb(var(--accent-2)));
+  transform-origin: 0%;
+  z-index: 100;
+}
+
+/* ─────────────── CURSOR GLOW ─────────────── */
+.cursor-glow {
+  position: fixed;
+  pointer-events: none;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(var(--accent) / 0.08) 0%, transparent 70%);
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  transition: opacity .3s;
+  mix-blend-mode: screen;
+}
+
+[data-theme="light"] .cursor-glow {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+
+@media (max-width: 900px) {
+  .cursor-glow {
+    display: none;
+  }
+}
+
+section {
+  scroll-margin-top: 80px;
+}
+
+/* ─────────────── TILT CARDS ─────────────── */
+.tilt-card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.tilt-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out;
+}
+
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 40%, rgb(var(--accent) / 0.15) 50%, transparent 60%);
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+
+.tilt-card:hover .tilt-glare {
+  opacity: 1;
+}
+
+/* Smooth theme transition */
+.theme-fade *,
+.theme-fade *::before,
+.theme-fade *::after {
+  transition: background-color .4s ease, border-color .4s ease, color .4s ease, fill .4s ease, stroke .4s ease !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   KEYFRAMES (required by all the animations above)
+═══════════════════════════════════════════════════════════ */
+@keyframes drift {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-2000px);
+  }
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(40px, -30px) scale(1.1);
+  }
+
+  66% {
+    transform: translate(-30px, 20px) scale(0.95);
+  }
+}
+
+@keyframes nebulaFloat {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(60px, -40px) scale(1.15);
+  }
+
+  66% {
+    transform: translate(-40px, 30px) scale(0.9);
+  }
+}
+
+
+@keyframes pulseDot {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
